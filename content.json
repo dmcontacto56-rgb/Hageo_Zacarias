@@ -1,0 +1,327 @@
+{
+ "meta": {
+  "cover": "Templo de Zorobabel.jpeg",
+  "click": "gota-de-agua.mp3"
+ },
+ "cover": {
+  "ribbon": "✨ Último domingo del año · 13 de diciembre",
+  "name": "Hageo y Zacarías",
+  "verse": "No con poder ni con fuerza, sino con mi espíritu",
+  "verseRef": "Zacarías 4:6",
+  "lesson": "Hageo 1–2; Zacarías 1–4; 7–14",
+  "imgAlt": "Ilustración del templo de Zorobabel, por Sam Lawlor",
+  "imgCap": "El templo de Zorobabel · ilustración de Sam Lawlor"
+ },
+ "students": [
+  {
+   "n": "Keled"
+  },
+  {
+   "n": "Johan"
+  },
+  {
+   "n": "Ema"
+  },
+  {
+   "n": "Brisa"
+  },
+  {
+   "n": "Zari"
+  },
+  {
+   "n": "Nicte"
+  },
+  {
+   "n": "Sofi"
+  },
+  {
+   "n": "Marco"
+  },
+  {
+   "n": "Herman@",
+   "sub": "acompañante"
+  }
+ ],
+ "cartas": [
+  {
+   "id": "moises-abraham",
+   "titulo": "Moisés y Abraham",
+   "ref": "Moisés 1; Abraham 3",
+   "emoji": "🌌",
+   "img": "cartas/moises-abraham.jpg",
+   "idea": "Dios le mostró a Moisés que Él creó mundos sin número y que Moisés era Su hijo. Satanás quiso engañarlo, pero Moisés lo venció con el poder de Dios.",
+   "dato": "Antes de nacer ya éramos hijos de Dios y vivíamos con Él.",
+   "pregunta": "¿Qué haces tú cuando algo te tienta a hacer lo malo?"
+  },
+  {
+   "id": "genesis",
+   "titulo": "Génesis",
+   "ref": "Génesis 1–50",
+   "emoji": "🌍",
+   "img": "cartas/genesis.jpg",
+   "idea": "Dios creó la tierra, a Adán y a Eva, y hizo convenios con Noé, Abraham, Isaac, Jacob y José. En cada historia Dios cumple Sus promesas.",
+   "dato": "Noé y el arca, el sueño de Jacob y José en Egipto son historias de Génesis.",
+   "pregunta": "¿Qué promesa de Dios te da confianza?"
+  },
+  {
+   "id": "exodo",
+   "titulo": "Éxodo",
+   "ref": "Éxodo 1–40",
+   "emoji": "🌊",
+   "img": "cartas/exodo.jpg",
+   "idea": "Dios libró a Israel de Egipto con la Pascua y abrió el mar Rojo. En el Sinaí dio los Diez Mandamientos y el pueblo aprendió a confiar en Él.",
+   "dato": "La Pascua apunta a Jesucristo, el Cordero que nos salva.",
+   "pregunta": "¿Cuándo has sentido que Dios te ayudó a salir de un problema?"
+  },
+  {
+   "id": "levitico",
+   "titulo": "Levítico",
+   "ref": "Éxodo 35–40; Levítico 1; 4; 16; 19",
+   "emoji": "⛺",
+   "img": "cartas/levitico.jpg",
+   "idea": "Dios enseñó cómo ser un pueblo santo. El tabernáculo y los sacrificios señalaban a Jesucristo, que perdona nuestros pecados.",
+   "dato": "El tabernáculo era una casa del Señor que se podía mover por el desierto.",
+   "pregunta": "¿Qué lugares te ayudan a sentir la presencia de Dios?"
+  },
+  {
+   "id": "numeros",
+   "titulo": "Números",
+   "ref": "Números 11–14; 20–24; 27",
+   "emoji": "🐍",
+   "img": "cartas/numeros.jpg",
+   "idea": "Israel anduvo 40 años en el desierto por dudar. Cuando los mordían serpientes, bastaba con mirar la serpiente de bronce para sanar.",
+   "dato": "Mirar la serpiente de bronce nos enseña a mirar a Jesucristo para vivir.",
+   "pregunta": "¿Cómo miras a Jesucristo en tu día?"
+  },
+  {
+   "id": "deuteronomio",
+   "titulo": "Deuteronomio",
+   "ref": "Deuteronomio 6–8; 15; 18; 29–30; 34",
+   "emoji": "⛰️",
+   "img": "cartas/deuteronomio.jpg",
+   "idea": "Moisés se despidió de Israel con sus últimos consejos: amar a Dios con todo el corazón, recordar Sus palabras y escoger el bien.",
+   "dato": "Moisés vio la tierra prometida desde el monte Nebo.",
+   "pregunta": "¿Qué palabra de Dios quieres guardar en tu corazón?"
+  },
+  {
+   "id": "josue",
+   "titulo": "Josué",
+   "ref": "Josué 1–8; 23–24",
+   "emoji": "🏺",
+   "img": "cartas/josue.jpg",
+   "idea": "Josué guio a Israel a la tierra prometida. Los sacerdotes con el arca pisaron el Jordán con fe y el río se abrió. Josué invitó a escoger a quién servir.",
+   "dato": "Las murallas de Jericó cayeron cuando el pueblo obedeció.",
+   "pregunta": "¿Qué decisión de fe necesitas tomar hoy?"
+  },
+  {
+   "id": "jueces",
+   "titulo": "Jueces",
+   "ref": "Jueces 2–4; 6–8; 13–16",
+   "emoji": "🎺",
+   "img": "cartas/jueces.jpg",
+   "idea": "Cuando Israel se alejaba de Dios, venían problemas; cuando se arrepentía, Dios enviaba jueces. Gedeón venció con solo 300 hombres.",
+   "dato": "Débora, Gedeón y Sansón fueron algunos jueces de Israel.",
+   "pregunta": "¿Cómo puedes volver a Dios cuando te equivocas?"
+  },
+  {
+   "id": "rut",
+   "titulo": "Rut",
+   "ref": "Rut 1–4",
+   "emoji": "🌾",
+   "img": "cartas/rut.jpg",
+   "idea": "Rut dejó su tierra para quedarse con su suegra Noemí. Por su lealtad y bondad, Dios la bendijo y ella llegó a ser antepasada de David y de Jesús.",
+   "dato": "Rut recogía espigas en el campo de Booz para dar de comer a Noemí.",
+   "pregunta": "¿A quién puedes ayudar con lealtad como Rut?"
+  },
+  {
+   "id": "1-samuel",
+   "titulo": "1 Samuel",
+   "ref": "1 Samuel 1–18; 24–26",
+   "emoji": "🪨",
+   "img": "cartas/1-samuel.jpg",
+   "idea": "El niño Samuel escuchó la voz de Dios. Después, Dios escogió a David, un pastor joven, quien venció a Goliat con fe y una honda.",
+   "dato": "Dios mira el corazón, no la apariencia.",
+   "pregunta": "¿Qué gigante puedes vencer con la ayuda de Dios?"
+  },
+  {
+   "id": "2-samuel",
+   "titulo": "2 Samuel",
+   "ref": "2 Samuel 5–7; 11–12",
+   "emoji": "👑",
+   "img": "cartas/2-samuel.jpg",
+   "idea": "David fue rey de Israel y quiso construir una casa para el Señor. También cometió un error grave, pero se arrepintió y Dios lo perdonó.",
+   "dato": "David llevó el arca a Jerusalén con alegría.",
+   "pregunta": "¿Qué puedes aprender de cómo David se arrepintió?"
+  },
+  {
+   "id": "1-reyes",
+   "titulo": "1 Reyes",
+   "ref": "1 Reyes 3; 6–9; 11–13; 17–22",
+   "emoji": "🏛️",
+   "img": "cartas/1-reyes.jpg",
+   "idea": "Salomón pidió sabiduría y construyó el templo. Después el reino se dividió. El profeta Elías ayudó a una viuda y llamó fuego del cielo.",
+   "dato": "Salomón dedicó el templo con una oración.",
+   "pregunta": "¿Qué le pedirías a Dios si te ofreciera un regalo?"
+  },
+  {
+   "id": "2-reyes",
+   "titulo": "2 Reyes",
+   "ref": "2 Reyes 2–7; 16–25",
+   "emoji": "🔥",
+   "img": "cartas/2-reyes.jpg",
+   "idea": "Eliseo hizo milagros con el poder de Dios y vio a Elías subir en un carro de fuego. Israel y Judá cayeron por no obedecer, pero el buen rey Josías encontró el libro de la ley.",
+   "dato": "Los que están con nosotros son más que los que están con ellos.",
+   "pregunta": "¿Cómo te ayudan las Escrituras a seguir a Jesús?"
+  },
+  {
+   "id": "2-cronicas",
+   "titulo": "2 Crónicas",
+   "ref": "2 Crónicas 14–20; 26; 30",
+   "emoji": "🙏",
+   "img": "cartas/2-cronicas.jpg",
+   "idea": "Los reyes buenos como Asa, Josafat y Ezequías confiaron en Dios. Cuando un gran ejército atacó a Josafat, él oró y Dios contestó.",
+   "dato": "La batalla era de Dios, no de ellos.",
+   "pregunta": "¿Cuándo has visto que Dios contesta una oración?"
+  },
+  {
+   "id": "esdras",
+   "titulo": "Esdras",
+   "ref": "Esdras 1; 3–7",
+   "emoji": "🏗️",
+   "img": "cartas/esdras.jpg",
+   "idea": "Muchos judíos volvieron de Babilonia a Jerusalén para reconstruir el templo. El sacerdote Esdras les enseñó la ley de Dios.",
+   "dato": "El rey Ciro dejó que el pueblo regresara a casa.",
+   "pregunta": "¿Por qué es importante el templo para ti?"
+  },
+  {
+   "id": "nehemias",
+   "titulo": "Nehemías",
+   "ref": "Nehemías 2; 4–6; 8",
+   "emoji": "🧱",
+   "img": "cartas/nehemias.jpg",
+   "idea": "Nehemías oró y luego reconstruyó el muro de Jerusalén aunque se burlaban de él. Decía que estaba haciendo una gran obra y no podía bajar.",
+   "dato": "El muro se terminó en solo 52 días.",
+   "pregunta": "¿Qué gran obra puedes hacer sin rendirte?"
+  },
+  {
+   "id": "ester",
+   "titulo": "Ester",
+   "ref": "Ester 1–10",
+   "emoji": "👸",
+   "img": "cartas/ester.jpg",
+   "idea": "La reina Ester se arriesgó a hablar con el rey para salvar a su pueblo. Antes pidió que todos ayunaran y oraran por ella.",
+   "dato": "Ester fue valiente porque confió en Dios.",
+   "pregunta": "¿Cuándo necesitas ser valiente?"
+  },
+  {
+   "id": "job",
+   "titulo": "Job",
+   "ref": "Job 1–3; 12–14; 19; 21–24; 38–40; 42",
+   "emoji": "⚖️",
+   "img": "cartas/job.jpg",
+   "idea": "Job perdió muchas cosas y sufrió mucho, pero nunca dejó de confiar en Dios. Sabía que su Redentor vive.",
+   "dato": "Dios no abandona a quienes pasan pruebas.",
+   "pregunta": "¿Cómo puedes confiar en Dios en un día difícil?"
+  },
+  {
+   "id": "salmos",
+   "titulo": "Salmos",
+   "ref": "Salmos 1–150",
+   "emoji": "🎵",
+   "img": "cartas/salmos.jpg",
+   "idea": "Los Salmos son oraciones y canciones para alabar a Dios y pedirle ayuda. En el Salmo 23, el Señor es nuestro Pastor que nos cuida.",
+   "dato": "Muchos Salmos hablan de Jesucristo.",
+   "pregunta": "¿Qué salmo o himno te da paz?"
+  },
+  {
+   "id": "proverbios-eclesiastes",
+   "titulo": "Proverbios y Eclesiastés",
+   "ref": "Proverbios 1–4; 15–16; 22; 31; Eclesiastés 1–3; 11–12",
+   "emoji": "💡",
+   "img": "cartas/proverbios-eclesiastes.jpg",
+   "idea": "Proverbios nos da consejos sabios: confía en el Señor con todo el corazón. Eclesiastés recuerda que hay un tiempo para cada cosa.",
+   "dato": "La sabiduría empieza con respetar a Dios.",
+   "pregunta": "¿Qué consejo sabio sigues?"
+  },
+  {
+   "id": "isaias",
+   "titulo": "Isaías",
+   "ref": "Isaías 1–12; 13–14; 22; 24–30; 35; 40–66",
+   "emoji": "📜",
+   "img": "cartas/isaias.jpg",
+   "idea": "Isaías fue un gran profeta que habló de Jesucristo cientos de años antes de que naciera. Dijo que sería Príncipe de Paz y que sufriría por nosotros.",
+   "dato": "También habló de la Restauración del Evangelio como una obra maravillosa.",
+   "pregunta": "¿Qué te gusta de las profecías de Isaías sobre Jesús?"
+  },
+  {
+   "id": "jeremias",
+   "titulo": "Jeremías y Lamentaciones",
+   "ref": "Jeremías 1–3; 7; 16–18; 20; 31–33; 36–39; Lamentaciones 1; 3",
+   "emoji": "🏺",
+   "img": "cartas/jeremias.jpg",
+   "idea": "Jeremías fue llamado de joven. Aunque lo rechazaron y hasta lo echaron a un pozo, siguió hablando por Dios. Prometió un nuevo convenio en el corazón.",
+   "dato": "Las misericordias de Dios son nuevas cada mañana.",
+   "pregunta": "¿Qué haces cuando nadie te escucha pero sabes que es lo correcto?"
+  },
+  {
+   "id": "ezequiel",
+   "titulo": "Ezequiel",
+   "ref": "Ezequiel 1–3; 33–34; 36–37; 47",
+   "emoji": "👁️",
+   "img": "cartas/ezequiel.jpg",
+   "idea": "Ezequiel fue un atalaya que avisaba del peligro. Vio huesos secos volver a vivir y un río que sanaba todo lo que tocaba.",
+   "dato": "Dios puede dar nueva vida y sanar a Su pueblo.",
+   "pregunta": "¿Cómo puedes avisar con amor a otros del bien?"
+  },
+  {
+   "id": "daniel",
+   "titulo": "Daniel",
+   "ref": "Daniel 1–7",
+   "emoji": "🦁",
+   "img": "cartas/daniel.jpg",
+   "idea": "Daniel y sus amigos obedecieron a Dios aun en Babilonia. Dios los libró del horno de fuego y de los leones.",
+   "dato": "Daniel oraba tres veces al día, aunque fuera peligroso.",
+   "pregunta": "¿Cómo puedes ser firme como Daniel?"
+  },
+  {
+   "id": "oseas-joel",
+   "titulo": "Oseas y Joel",
+   "ref": "Oseas 1–6; 10–14; Joel",
+   "emoji": "💞",
+   "img": "cartas/oseas-joel.jpg",
+   "idea": "Oseas mostró que Dios sigue amando a Su pueblo aunque se aleje y los invita a volver. Joel prometió que el Señor derramaría Su Espíritu.",
+   "dato": "Volver a Dios siempre es posible.",
+   "pregunta": "¿Cómo muestras que amas al Señor?"
+  },
+  {
+   "id": "amos-abdias-jonas",
+   "titulo": "Amós, Abdías y Jonás",
+   "ref": "Amós; Abdías; Jonás",
+   "emoji": "🐋",
+   "img": "cartas/amos-abdias-jonas.jpg",
+   "idea": "Amós, Abdías y Jonás invitan a volver al Señor. Jonás huyó, pero Dios lo salvó con un gran pez y Nínive se arrepintió.",
+   "dato": "Dios es misericordioso con todos los que se arrepienten.",
+   "pregunta": "¿Cuándo has tenido que obedecer aunque te costara?"
+  },
+  {
+   "id": "miqueas-sofonias",
+   "titulo": "Miqueas, Nahúm, Habacuc y Sofonías",
+   "ref": "Miqueas; Nahúm; Habacuc; Sofonías",
+   "emoji": "🏛️",
+   "img": "cartas/miqueas-sofonias.jpg",
+   "idea": "Miqueas anunció que Cristo nacería en Belén. Nahúm dijo que Dios es un refugio. Habacuc enseñó a vivir por la fe. Sofonías invitó a buscar a Jehová.",
+   "dato": "Los templos son casas del Señor para toda la tierra.",
+   "pregunta": "¿Cómo buscas al Señor cada día?"
+  },
+  {
+   "id": "hageo-zacarias",
+   "titulo": "Hageo y Zacarías",
+   "ref": "Hageo 1–2; Zacarías 1–4; 7–14",
+   "emoji": "✨",
+   "img": "cartas/hageo-zacarias.jpg",
+   "idea": "Hageo animó al pueblo a reconstruir el templo. Zacarías enseñó que todo se logra «no con poder ni con fuerza, sino con mi espíritu» y habló de Jesucristo.",
+   "dato": "Zacarías profetizó treinta piezas de plata, un pastor herido y «Santidad a Jehová».",
+   "pregunta": "¿Qué puede lograr el Espíritu en tu vida?"
+  }
+ ]
+}
