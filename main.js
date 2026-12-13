@@ -1,16 +1,19 @@
 /* main.js — Clase de Valientes: Hageo y Zacarías (7–13 de diciembre de 2026) */
-import { click, cheer, fanfare, sparkle, setClickSound, setMuted, isMuted } from './audio.js?v=2';
-import { sparkBurst, ripple, confetti } from './effects.js?v=2';
-import { createGhostCursor } from './ghostcursor.js?v=2';
-import { createFlipCard } from './flipcard.js?v=2';
+import { click, cheer, fanfare, sparkle, setClickSound, setMuted, isMuted } from './audio.js?v=4';
+import { sparkBurst, ripple, confetti } from './effects.js?v=4';
+import { createGhostCursor } from './ghostcursor.js?v=4';
+import { createFlipCard } from './flipcard.js?v=4';
+import { initSky } from './cielo.js?v=4';
 
-window.__app = 2;
+window.__app = 4;
 
 const $ = (s, r = document) => r.querySelector(s);
 const secs = [...document.querySelectorAll('#stage > section')];
 const calm = () => document.body.classList.contains('calm') || matchMedia('(prefers-reduced-motion:reduce)').matches;
 let cur = 0;
 let C = null;
+
+initSky($('#sky'));   /* cielo estrellado de toda la clase (el mismo de la clase anterior) */
 
 /* ---------- navegación ---------- */
 const dots = $('#dots');
@@ -21,6 +24,7 @@ function show(i) {
   secs.forEach((s, k) => s.classList.toggle('on', k === cur));
   [...dots.children].forEach((d, k) => d.classList.toggle('on', k === cur));
   document.body.classList.toggle('intro', secs[cur].id === 's-luz');
+  document.body.classList.toggle('oncover', secs[cur].id === 's-cover');
   $('#bar').style.width = ((cur + 1) / secs.length) * 100 + '%';
   $('#label').textContent = `${cur + 1}/${secs.length} · ${secs[cur].dataset.title} · ${secs[cur].dataset.time}`;
   $('#prev').disabled = cur === 0;
@@ -64,33 +68,31 @@ ghost = createGhostCursor(luz, {
   intro: true
 });
 
-/* La luz llega: un destello nace donde se hizo clic, cubre la pantalla y deja ver la portada. */
-function lightFloods(x, y) {
+/* La luz llega: turbulencia y desenfoque (blur) que se vuelven luz, y la escena se transforma en la portada. */
+function lightTurbulence() {
   if (flooding) return;
   flooding = true;
-  const fl = $('#flood');
-  const vw = innerWidth, vh = innerHeight;
-  const far = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y)) + 40;
-  fl.style.setProperty('--fx', x + 'px');
-  fl.style.setProperty('--fy', y + 'px');
-  const done = () => { flooding = false; };
-  if (calm()) { show(1); done(); return; }
-  fanfare();
-  setTimeout(() => {
-    fl.style.opacity = 1;
-    const grow = fl.animate(
-      [{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${far}px at ${x}px ${y}px)` }],
-      { duration: 900, easing: 'cubic-bezier(.5,.05,.3,1)', fill: 'forwards' });
-    grow.onfinish = () => {
-      show(1);
-      fl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' })
-        .onfinish = () => { fl.style.opacity = 0; fl.getAnimations().forEach(a => a.cancel()); done(); };
-    };
-  }, 250); // deja ver la bocanada de humo del clic antes del destello
+  if (calm()) { show(1); flooding = false; return; }
+  sparkle();
+  const st = $('#stage'), map = $('#turbMap');
+  const ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+  const apply = k => {      // k: intensidad 0 (nítido) a 1 (máxima turbulencia)
+    map.setAttribute('scale', (k * 240).toFixed(1));
+    st.style.filter = k <= 0 ? '' : `url(#turb) blur(${(k * 18).toFixed(1)}px) brightness(${(1 + k * 0.9).toFixed(2)})`;
+  };
+  const run = (from, to, ms, done) => {
+    const t0 = performance.now();
+    const f = now => { const t = Math.min(1, (now - t0) / ms); apply(from + (to - from) * ease(t)); t < 1 ? requestAnimationFrame(f) : done(); };
+    requestAnimationFrame(f);
+  };
+  setTimeout(() => run(0, 1, 1000, () => {         // la oscuridad se deshace…
+    document.body.classList.add('fromLuz'); show(1);
+    run(1, 0, 1300, () => { apply(0); document.body.classList.remove('fromLuz'); flooding = false; });   // …y la portada se aclara
+  }), 200);   // deja ver la bocanada de humo del clic
 }
-luz.addEventListener('click', e => lightFloods(e.clientX, e.clientY));
+luz.addEventListener('click', lightTurbulence);
 function advance() {
-  if (secs[cur].id === 's-luz') lightFloods(innerWidth / 2, innerHeight / 2);
+  if (secs[cur].id === 's-luz') lightTurbulence();
   else show(cur + 1);
 }
 
@@ -100,11 +102,8 @@ function buildCover() {
   $('#ribbon').textContent = c.ribbon;
   const nb = $('#nameBig');
   nb.setAttribute('aria-label', c.name);
-  nb.innerHTML = [...c.name].map((ch, i) => ch === ' ' ? '<span class="sp"></span>'
-    : `<span class="ltr c${(i % 5) + 1}" style="transition-delay:${i * 70}ms" aria-hidden="true">${ch}</span>`).join('');
-  const im = $('#coverImg');
-  im.src = encodeURI(C.meta.cover); im.alt = c.imgAlt;
-  $('#coverCap').textContent = c.imgCap;
+  let k = 0;
+  nb.innerHTML = c.name.split(' ').map(w => '<span class="w">' + [...w].map(ch => `<span class="ltr c${(k++ % 5) + 1}" style="transition-delay:${k * 70}ms" aria-hidden="true">${ch}</span>`).join('') + '</span>').join('<span class="sp"></span>');
   $('#verseText').textContent = c.verse;
   $('#verseRef').textContent = c.verseRef;
   $('#lessonRef').textContent = c.lesson;
@@ -114,9 +113,9 @@ function revealName() {
   nb.classList.remove('go');
   void nb.offsetWidth;
   setTimeout(() => nb.classList.add('go'), 80);
-  if (!calm()) setTimeout(() => { const r = nb.getBoundingClientRect(); sparkBurst(innerWidth / 2, r.top + r.height / 2, 2); confetti(innerWidth / 2, r.top + r.height / 2, 40); cheer(); }, 650);
+  if (!calm()) setTimeout(cheer, 650);
 }
-$('#nameBig').onclick = e => { click(); ripple(e.clientX, e.clientY); sparkBurst(e.clientX, e.clientY, 2); };
+$('#nameBig').onclick = () => click();
 
 
 /* ---------- 2. Remembranza: sorteo de alumnos y cartas ---------- */
@@ -180,14 +179,12 @@ function drawStart() {
   $('#drawHint').textContent = '✨ ¡Le toca a ' + s.n + '!';
   drawInfo(si);
   cheer();
-  const burst = () => { const r = box.getBoundingClientRect(); sparkBurst(r.left + r.width / 2, r.top + r.height / 2, 2); };
-  burst(); clearInterval(D.spark); D.spark = setInterval(() => D.phase === 'name' ? burst() : clearInterval(D.spark), 1600);
 }
 function revealCard() {
   if (D.phase !== 'name') return;
   D.phase = 'card'; clearInterval(D.spark);
   const box = $('#nameFlash');
-  const r = box.getBoundingClientRect(); click(); sparkBurst(r.left + r.width / 2, r.top + r.height / 2, 3); ripple(r.left + r.width / 2, r.top + r.height / 2);
+  click(); sparkle();
   const finish = () => { box.hidden = true; showCard(); };
   if (calm()) finish(); else { box.classList.add('out'); setTimeout(finish, 520); }
 }
@@ -196,9 +193,9 @@ function showCard() {
   const hold = $('#cardHolder');
   hold.innerHTML = '<div class="cardTag"></div><div class="cardMount"></div>';
   $('.cardTag', hold).innerHTML = `📖 Carta de <b>${s.n}</b>`;
-  const availH = stageEl().clientHeight - 30;
-  const h = Math.max(300, Math.min(470, availH));
-  const w = Math.min(Math.round(h * 0.84), stageEl().clientWidth - 24);
+  const ctlH = $('.drawCtl').offsetHeight + 12;
+  const h = Math.max(260, Math.min(400, stageEl().clientHeight - ctlH - 8));   // formato 300×400 del componente, completa
+  const w = Math.min(Math.round(h * 0.75), stageEl().clientWidth - 24);
   const front = document.createElement('div'); front.className = 'cardFront';
   front.innerHTML = `<img alt="${c.titulo}" src="${encodeURI(c.img)}" draggable="false"><span class="flipHint">👆 Toca para leer</span><div class="lab"><b>${c.emoji} ${c.titulo}</b><small>${c.ref}</small></div>`;
   const back = document.createElement('div'); back.className = 'cardBack';
@@ -212,8 +209,13 @@ function showCard() {
     onFlipChange: f => { D.flipped = f; click(); if (f) { sparkle(); $('#doneBtn').hidden = false; $('#drawHint').textContent = '📖 ¡Lee la reseña en voz alta!'; } }
   });
   hold.hidden = false;
+  fitBack(back);
   $('#doneBtn').hidden = true;
   $('#drawHint').textContent = '👆 Toca la carta para voltearla y leer la reseña';
+}
+function fitBack(el) {
+  let fs = 0.95; el.style.fontSize = fs + 'rem';
+  while (el.scrollHeight > el.clientHeight + 1 && fs > 0.62) { fs -= 0.03; el.style.fontSize = fs + 'rem'; }
 }
 function drawDone() {
   if (D.phase !== 'card') return;
@@ -227,7 +229,7 @@ function drawDone() {
   if (!D.cardDeck.length) {
     $('#drawEnd').hidden = false; $('#drawBtn').hidden = true;
     $('#drawHint').textContent = 'Toca ↺ Reiniciar para volver a sortear';
-    fanfare(); if (!calm()) { confetti(innerWidth / 2, innerHeight / 3, 120); }
+    fanfare();
   } else {
     $('#drawIdle').hidden = false; $('#drawBtn').hidden = false;
     $('#drawHint').textContent = D.deck.length ? '👆 ¡Sortea al siguiente alumno!' : '🔁 Ya leyeron todos: la siguiente ronda será de nuevo al azar';
@@ -256,7 +258,7 @@ $('#btnMotion').onclick = () => {
 };
 
 /* ---------- arranque ---------- */
-fetch('content.json?v=2').then(r => r.json()).then(j => {
+fetch('content.json?v=4').then(r => r.json()).then(j => {
   C = j;
   setClickSound(C.meta.click);
   buildCover();

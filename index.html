@@ -7,11 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ghostcursor.css?v=2">
-<link rel="stylesheet" href="flipcard.css?v=2">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="ghostcursor.css?v=4">
+<link rel="stylesheet" href="flipcard.css?v=4">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body class="intro">
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="coverBg" id="coverBg" aria-hidden="true"></div>
 <header class="top">
   <b class="brand"><span class="c1">Valientes</span> · <span class="c3">Hageo y Zacarías</span></b>
   <span id="timer" class="timer" role="timer" aria-label="Cronómetro">00:00</span>
@@ -31,10 +33,6 @@
   <div class="coverGlow" aria-hidden="true"></div>
   <p class="ribbon" id="ribbon"></p>
   <button class="nameBig" id="nameBig"></button>
-  <figure class="coverFig">
-    <img class="coverImg" id="coverImg" alt="">
-    <figcaption class="cap" id="coverCap"></figcaption>
-  </figure>
   <blockquote class="verseCover"><q id="verseText"></q><small id="verseRef"></small></blockquote>
   <p class="lessonRef" id="lessonRef"></p>
 </section>
@@ -53,11 +51,11 @@
     <div class="nameFlash" id="nameFlash" hidden></div>
     <div class="cardHolder" id="cardHolder" hidden></div>
     <div class="drawEnd" id="drawEnd" hidden><b>🎉 ¡Terminamos la remembranza!</b><span>Todas las cartas fueron leídas.</span></div>
-  </div>
-  <div class="drawCtl">
-    <button class="big" id="drawBtn">🎲 ¡Sortear!</button>
-    <button class="big ok" id="doneBtn" hidden>✔ Listo, ¡siguiente alumno!</button>
-    <p class="tapHint" id="drawHint"></p>
+    <div class="drawCtl">
+      <button class="big" id="drawBtn">🎲 ¡Sortear!</button>
+      <button class="big ok" id="doneBtn" hidden>✔ Listo, ¡siguiente alumno!</button>
+      <p class="tapHint" id="drawHint"></p>
+    </div>
   </div>
 </section>
 
@@ -69,9 +67,9 @@
   <button id="next">Siguiente ▶</button>
   <button id="home" class="ghost" title="Volver al inicio" aria-label="Volver al inicio">🏠</button>
 </nav>
-<div id="flood" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="turb" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence id="turbNoise" type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="7" result="n"/><feDisplacementMap id="turbMap" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script type="module" src="main.js?v=2"></script>
-<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='2')m.push('style.css');if(window.__app!==2)m.push('main.js (o content.json, ghostcursor.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
+<script type="module" src="main.js?v=4"></script>
+<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='4')m.push('style.css');if(window.__app!==4)m.push('main.js (o content.json, ghostcursor.js, flipcard.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
 </body>
 </html>
