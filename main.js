@@ -1,11 +1,11 @@
 /* main.js — Clase de Valientes: Hageo y Zacarías (7–13 de diciembre de 2026) */
-import { click, cheer, fanfare, sparkle, setClickSound, setMuted, isMuted } from './audio.js?v=4';
-import { sparkBurst, ripple, confetti } from './effects.js?v=4';
-import { createGhostCursor } from './ghostcursor.js?v=4';
-import { createFlipCard } from './flipcard.js?v=4';
-import { initSky } from './cielo.js?v=4';
+import { click, cheer, fanfare, sparkle, setClickSound, setMuted, isMuted } from './audio.js?v=5';
+import { sparkBurst, ripple, confetti } from './effects.js?v=5';
+import { createGhostCursor } from './ghostcursor.js?v=5';
+import { createFlipCard } from './flipcard.js?v=5';
+import { initSky } from './cielo.js?v=5';
 
-window.__app = 4;
+window.__app = 5;
 
 const $ = (s, r = document) => r.querySelector(s);
 const secs = [...document.querySelectorAll('#stage > section')];
@@ -30,6 +30,7 @@ function show(i) {
   $('#prev').disabled = cur === 0;
   $('#next').disabled = cur === secs.length - 1;
   $('#stage').scrollTop = 0;
+  const vid = $('#clipVideo'); if (vid && secs[cur].id !== 's-video') vid.pause();   // el video se detiene al cambiar de sección
   if (secs[cur].id === 's-luz') ghost && ghost.wake();
   if (secs[cur].id === 's-cover') revealName();
 }
@@ -258,10 +259,11 @@ $('#btnMotion').onclick = () => {
 };
 
 /* ---------- arranque ---------- */
-fetch('content.json?v=4').then(r => r.json()).then(j => {
+fetch('content.json?v=5').then(r => r.json()).then(j => {
   C = j;
   setClickSound(C.meta.click);
   buildCover();
+  $('#clipVideo').src = encodeURI(C.meta.video);
   drawReset();
   show(0);
 }).catch(err => {

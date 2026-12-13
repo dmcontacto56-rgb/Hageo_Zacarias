@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ghostcursor.css?v=4">
-<link rel="stylesheet" href="flipcard.css?v=4">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="ghostcursor.css?v=5">
+<link rel="stylesheet" href="flipcard.css?v=5">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="intro">
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -38,7 +38,13 @@
 </section>
 
 
-<!-- 2. REMEMBRANZA DEL ANTIGUO TESTAMENTO: sorteo de alumnos y cartas (FlipCard de React Bits) -->
+<!-- 2. VIDEO: La entrada triunfal del Señor en Jerusalén (sección independiente) -->
+<section id="s-video" data-title="Video" data-time="5 min">
+  <div class="head"><h2 class="t"><span class="c5">🎬 La entrada triunfal</span> <span class="c1">del Señor</span> <span class="c3">en Jerusalén</span></h2></div>
+  <div class="videoBox"><video id="clipVideo" controls playsinline preload="metadata" aria-label="La entrada triunfal del Señor en Jerusalén"></video></div>
+</section>
+
+<!-- 3. REMEMBRANZA DEL ANTIGUO TESTAMENTO: sorteo de alumnos y cartas (FlipCard de React Bits) -->
 <section id="s-cartas" data-title="Remembranza del Antiguo Testamento" data-time="25 min">
   <div class="head"><h2 class="t"><span class="c5">Remembranza</span> <span class="c1">del Antiguo</span> <span class="c3">Testamento</span></h2><button class="rs" id="drawReset">↺ Reiniciar</button></div>
   <div class="drawInfo">
@@ -69,7 +75,7 @@
 </nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="turb" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB"><feTurbulence id="turbNoise" type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="7" result="n"/><feDisplacementMap id="turbMap" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></defs></svg>
 <canvas id="fx" aria-hidden="true"></canvas>
-<script type="module" src="main.js?v=4"></script>
-<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='4')m.push('style.css');if(window.__app!==4)m.push('main.js (o content.json, ghostcursor.js, flipcard.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
+<script type="module" src="main.js?v=5"></script>
+<script>addEventListener('load',()=>setTimeout(()=>{const m=[];if(getComputedStyle(document.documentElement).getPropertyValue('--v').trim()!=='5')m.push('style.css');if(window.__app!==5)m.push('main.js (o content.json, ghostcursor.js, flipcard.js, cielo.js)');if(m.length){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:99;left:8px;right:8px;top:70px;background:#fff3cd;border:2px solid #e0a800;padding:10px;border-radius:12px;font:700 14px sans-serif;color:#222';d.textContent='⚠ Archivos desactualizados o ausentes: '+m.join(', ')+'. Súbelos y recarga con Ctrl+Shift+R.';document.body.append(d)}},2500))</script>
 </body>
 </html>

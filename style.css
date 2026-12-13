@@ -1,4 +1,4 @@
-:root{--v:4;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
+:root{--v:5;--f-title:'Fredoka',system-ui,sans-serif;--f-body:'Nunito',system-ui,sans-serif;--f-note:'Patrick Hand',cursive;
 --b1:#0887F5;--b2:#24B5EF;--b3:#7CB8F0;--p:#C97BF0;--l:#9589EB;--ink:#1c2347;--card:#fff;--ok:#16a05a;--no:#e0393e;--bd:#cfe0fb;
 --gold:#f5b301;--fire:#ff7a1a;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}
@@ -194,3 +194,9 @@ body.fromLuz #stage > section.on{animation:none}
   #s-cover .nameBig{margin:6px auto 0}.verseCover{margin:12px auto 0}
 }
 .drawCtl{pointer-events:none}.drawCtl button{pointer-events:auto}
+
+/* ---- v5: video independiente ---- */
+#s-video.on{display:flex;flex-direction:column;height:100%;gap:8px;padding:10px 16px}
+#s-video .t{font-size:clamp(1.2rem,3.4vw,2rem);margin:0;text-shadow:0 0 18px rgba(120,160,255,.55),0 3px 0 rgba(0,0,10,.35)}
+.videoBox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.videoBox video{max-width:100%;max-height:100%;border-radius:18px;background:#000;box-shadow:0 12px 40px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.15)}
